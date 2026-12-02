@@ -1,0 +1,150 @@
+/* iLoveVibeCoding design tokens.
+   Source: Paper "style guide" page (Shared Foundations, Website Style Guide, Email Style Guide).
+   Verified against Paper 2026-10-02; app surface added 2026-10-05. Keep in step with tokens.json. */
+
+:root {
+  /* Colour */
+  --color-canvas: #ffffff;
+  --color-text: #0a0a0a;
+  --color-muted: #666666;
+  --color-highlight: #f4ff3d;
+  --color-highlight-hover: #e7f22f;
+  --color-primary: #ff4d57;
+  --color-border: rgb(10 10 10 / 20%);
+  --color-ink-hover: #333333;
+  --color-error-text: #a5000b;
+  --color-disabled-ground: #eeeeee;
+  --color-on-ink: #ffffff;
+  --color-on-canvas-white: var(--color-on-ink);
+  --color-strand-design: #f4ff3d;
+  --color-strand-images: #ffd6df;
+  --color-strand-search: #dce8ff;
+  --color-strand-visibility: #def0c3;
+
+  /* Type families */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type scale (size / line-height / tracking) */
+  --text-display: 72px; --leading-display: 75px; --tracking-display: -0.055em;
+  --text-heading: 52px; --leading-heading: 54px; --tracking-heading: -0.055em;
+  --text-title: 32px; --leading-title: 36px; --tracking-title: -0.035em;
+  --text-subtitle: 22px; --leading-subtitle: 28px; --tracking-subtitle: -0.02em;
+  --text-item: 18px; --leading-item: 24px; --tracking-item: -0.01em;
+  --text-body: 18px; --leading-body: 29px;
+  --text-body-sm: 16px; --leading-body-sm: 26px;
+  --text-small: 14px; --leading-small: 22px;
+  --text-caption: 12px; --leading-caption: 18px;
+  --text-label: 12px; --leading-label: 18px; --tracking-label: 0.08em; --tracking-label-wide: 0.12em;
+  --text-button: 14px; --leading-button: 21px;
+  --text-button-caps: 11.5px; --leading-button-caps: 16px; --tracking-button-caps: 0.08em;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Spacing */
+  --spacing-1: 8px;
+  --spacing-2: 16px;
+  --spacing-3: 24px;
+  --spacing-4: 32px;
+  --spacing-5: 48px;
+  --spacing-6: 64px;
+
+  /* Shape and line */
+  --radius-pill: 999px;
+  --radius-card: 20px;
+  --radius-panel: 32px;
+  --radius-chip: 10px;
+  --border-ink: 2px solid var(--color-text);
+  --border-hairline: 1px solid var(--color-border);
+  --shadow-note: 2px 5px 0 rgb(10 10 10 / 7%), 0 10px 18px rgb(10 10 10 / 7%);
+
+  /* Focus and tilt */
+  --focus-ring: 2px solid var(--color-text);
+  --focus-offset: 4px;
+  --tilt-chip: -1.5deg;
+
+  /* Website surface */
+  --website-content: 1152px;
+  --website-form-column: 656px;
+  --website-gutter: clamp(1.25rem, 4vw, 3.1875rem);
+  --website-header-height: 88px;
+  --website-control-height: 56px;
+  --breakpoint-xs: 352px;
+  --breakpoint-mobile: 544px;
+  --breakpoint-form: 704px;
+  --breakpoint-tablet: 832px;
+  --breakpoint-notes: 1024px;
+
+  /* Email surface (values only; email HTML must inline them) */
+  --email-outer-ground: #f3f3f0;
+  --email-hairline: #e6e6e4;
+  --email-border-ink: 1.5px solid #0a0a0a;
+  --email-width: 600px;
+  --email-gutter: 40px;
+  --email-gutter-mobile: 24px;
+  --email-content: 520px;
+  --email-stack-breakpoint: 620px;
+  --email-control-height: 56px;
+  --email-border-hairline: 1px solid #e6e6e4;
+  --email-text-hero-chip-mobile: 34px; --email-leading-hero-chip-mobile: 38px;
+  --email-text-title-mobile: 26px; --email-leading-title-mobile: 30px;
+  --email-text-headline-event: 38px; --email-leading-headline-event: 40px;
+  --email-text-item: 18px; --email-leading-item: 24px;
+  --email-leading-numeral: 28px;
+  --email-leading-button: 16px;
+  --email-tracking-hero-chip: -0.04em;
+  --email-tracking-headline: -0.04em;
+  --email-tracking-headline-event: -0.04em;
+  --email-tracking-title: -0.03em;
+  --email-tracking-numeral: -0.03em;
+  --email-tracking-item: -0.01em;
+  --email-tracking-label: 0.12em;
+  --email-tracking-footer: 0.08em;
+  --email-radius-chip: 10px;
+  --email-text-hero-chip: 44px; --email-leading-hero-chip: 46px;
+  --email-text-headline: 40px; --email-leading-headline: 44px;
+  --email-text-title: 32px; --email-leading-title: 36px;
+  --email-text-numeral: 28px;
+  --email-text-body: 16px; --email-leading-body: 26px;
+  --email-text-small: 15px; --email-leading-small: 23px;
+  --email-text-footnote: 13px; --email-leading-footnote: 20px;
+  --email-text-label: 11px; --email-leading-label: 16px;
+  --email-text-button: 12px; --email-tracking-button: 0.1em;
+  --email-text-footer: 10px; --email-leading-footer: 14px;
+  --email-radius-card: 14px;
+  --email-radius-tile: 10px;
+  --email-radius-inline: 4px;
+
+  /* App surface: radii are half the website's; status, chart and half-step spacing are proposed */
+  --app-radius-chip: 5px;
+  --app-radius-card: 10px;
+  --app-radius-panel: 16px;
+  --app-sidebar: 256px;
+  --app-sidebar-collapsed: 64px;
+  --app-control-height: 56px;
+  --app-control-height-compact: 44px;
+  --app-input-height: 48px;
+  --app-card-specimen: 352px;
+  --app-card-inset: 18px;
+  --app-spacing-half-1: 4px;
+  --app-spacing-half-3: 12px;
+  --app-text-data: 13px; --app-leading-data: 20px;
+  --app-status-success-ground: #def0c3; --app-status-success-mark: #2e7d32;
+  --app-status-warning-ground: #ffe8a3; --app-status-warning-mark: #8a5a00;
+  --app-status-info-ground: #dce8ff; --app-status-info-mark: #2851c7;
+  --app-status-error-ground: #ffd6df; --app-status-error-mark: #ff4d57;
+  --app-status-neutral-ground: #eeeeee; --app-status-neutral-mark: #666666;
+  --app-chart-1: #0a0a0a;
+  --app-chart-2: #ff4d57;
+  --app-chart-3: #2851c7;
+  --app-chart-4: #2e7d32;
+  --app-chart-5: #ababab;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-duration: 0.01ms; }
+}

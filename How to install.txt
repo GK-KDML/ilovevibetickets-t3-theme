@@ -1,0 +1,23 @@
+I Love Vibe Tickets theme for T3 Code
+=====================================
+
+What's in this folder
+- ilovevibetickets.json — the theme (colours, layout touches, and the Space Grotesk and JetBrains Mono fonts built in)
+- Inter-Variable.ttf — the body font. Install it once (see step 1).
+
+How to install
+1. Double-click Inter-Variable.ttf and click "Install Font". (Skip this if Inter is already installed.)
+2. Open T3 Code and go to Settings → Appearance.
+3. Next to "Themes", click "Add theme" and choose ilovevibetickets.json.
+   If it can't read the file, open the file in a text editor, copy everything, and paste it into the box the dialog offers.
+4. Pick "I Love Vibe Tickets" in the theme list if it isn't picked already.
+
+Light and dark mode both work. Dark mode uses a soft grey version of the theme with yellow highlights.
+
+To go back to the normal look, choose "T3 Code" in the theme list.
+
+Notes
+- Works in the T3 Code desktop and web app, not the mobile app.
+- Some styling hooks into T3 Code's own layout, so a future T3 Code update could undo a detail here and there until the theme is updated.
+
+Fonts: Inter, Space Grotesk and JetBrains Mono are free fonts released under the SIL Open Font License, so they can be shared.

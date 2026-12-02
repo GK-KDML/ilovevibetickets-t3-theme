@@ -1,0 +1,250 @@
+@import "./vendor/tokens.css" layer(theme);
+@import "tailwindcss";
+
+/* Themes come from the tokens alone: <html data-theme="dark"> or "soft" swaps their values below. A `dark:` utility would miss
+   the light islands, so the variant never matches. No light-dark(): the production CSS minifier rewrites it to resolve
+   once at :root, so an island could not switch back to light. */
+@custom-variant dark (&:not(*));
+
+/* A phone: under 768px, or inside a kit frame marked `data-phone`, where Paper draws a phone part on a desktop board. */
+@custom-variant phone {
+  @media (width < 48rem) {
+    @slot;
+  }
+  &:where([data-phone], [data-phone] *) {
+    @slot;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../../../docs/design/paper/fonts/space-grotesk-v22-latin-wght.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../../../docs/design/paper/fonts/jetbrains-mono-v24-latin-wght.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../../../docs/design/paper/fonts/inter-variable-slnt-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --font-*: initial;
+
+  --color-canvas: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-muted: #666666;
+  --color-hairline: rgb(10 10 10 / 20%);
+  --color-ink-hover: #333333;
+  --color-disabled: #eeeeee;
+  --color-highlight: #f4ff3d;
+  --color-highlight-hover: #e7f22f;
+  --color-coral: #ff4d57;
+  --color-coral-hover: #ff737b;
+  --color-error-text: #a5000b;
+  --color-success-ground: #def0c3;
+  --color-success-mark: #2e7d32;
+  --color-warning-ground: #ffe8a3;
+  --color-warning-mark: #8a5a00;
+  --color-info-ground: #dce8ff;
+  --color-info-mark: #2851c7;
+  --color-error-ground: #ffd6df;
+  /* List bullets on a turned-over card: yellow on its black back, ink on the light back of dark mode. */
+  --color-back-accent: #f4ff3d;
+  /* Roles ink and canvas share in light mode, split so other themes can set them apart:
+     ground is the page under every panel, sidebar is the main navigation rail, card is a task, note or snippet card,
+   line outlines controls, edge outlines cards and panels,
+     fill is an ink-filled emphasis, on-fill is the text on it. */
+  --color-ground: #ffffff;
+  --color-card: #ffffff;
+  --color-sidebar: #ffffff;
+  --color-line: #0a0a0a;
+  --color-edge: #0a0a0a;
+  --color-fill: #0a0a0a;
+  --color-on-fill: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: "Space Grotesk";
+  --font-sans: "Inter";
+  --font-mono: "JetBrains Mono";
+
+  --radius-chip: 5px;
+  --radius-card: 10px;
+  --radius-panel: 16px;
+  --radius-pill: 999px;
+}
+
+/* The light palette, for grounds that stay light in both themes. Matches @theme; theme.test.ts checks it. */
+@utility light-scheme {
+  color-scheme: light;
+  --color-canvas: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-muted: #666666;
+  --color-hairline: rgb(10 10 10 / 20%);
+  --color-ink-hover: #333333;
+  --color-disabled: #eeeeee;
+  --color-error-text: #a5000b;
+  --color-success-ground: #def0c3;
+  --color-success-mark: #2e7d32;
+  --color-warning-ground: #ffe8a3;
+  --color-warning-mark: #8a5a00;
+  --color-info-ground: #dce8ff;
+  --color-info-mark: #2851c7;
+  --color-error-ground: #ffd6df;
+  --color-back-accent: #f4ff3d;
+  --color-ground: #ffffff;
+  --color-card: #ffffff;
+  --color-sidebar: #ffffff;
+  --color-line: #0a0a0a;
+  --color-edge: #0a0a0a;
+  --color-fill: #0a0a0a;
+  --color-on-fill: #ffffff;
+  --focus-ring: 2px solid #0a0a0a;
+  color: var(--color-ink);
+}
+
+/* Yellow and coral grounds keep the light palette in both themes, so ink on them stays dark. */
+@utility bg-highlight {
+  @apply light-scheme;
+}
+@utility bg-highlight-hover {
+  @apply light-scheme;
+}
+@utility bg-coral {
+  @apply light-scheme;
+}
+@utility bg-coral-hover {
+  @apply light-scheme;
+}
+
+/* Marks drawn over a fill, such as the assignee on a turned-over card: the fill's colours, inverted. */
+@utility on-ink {
+  --color-ink: #ffffff;
+  --color-canvas: #0a0a0a;
+  --color-hairline: rgb(255 255 255 / 30%);
+  --color-line: #ffffff;
+  --color-fill: #ffffff;
+  --color-on-fill: #0a0a0a;
+
+  :root[data-theme="dark"] & {
+    --color-ink: #0a0a0a;
+    --color-canvas: #ffffff;
+    --color-hairline: rgb(10 10 10 / 30%);
+    --color-line: #0a0a0a;
+    --color-fill: #0a0a0a;
+    --color-on-fill: #ffffff;
+  }
+
+  :root[data-theme="soft"] & {
+    --color-ink: #f0eee9;
+    --color-canvas: #393b3f;
+    --color-hairline: rgb(240 238 233 / 30%);
+    --color-line: #f0eee9;
+    --color-fill: #f0eee9;
+    --color-on-fill: #393b3f;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --focus-ring: 2px solid var(--color-ink);
+    --shadow-strength: 1;
+  }
+
+  /* A shadow fades into a dark ground, so lifted things cast a darker one: --shadow-strength. */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-canvas: #121211;
+    --color-ink: #f2f1ec;
+    --color-muted: #a19f98;
+    --color-hairline: rgb(242 241 236 / 20%);
+    --color-ink-hover: #d4d3cd;
+    --color-disabled: #2a2a27;
+    --color-error-text: #ff8088;
+    --color-success-ground: #233119;
+    --color-success-mark: #74c27a;
+    --color-warning-ground: #3a2f10;
+    --color-warning-mark: #e3a83c;
+    --color-info-ground: #1b2742;
+    --color-info-mark: #86a7ff;
+    --color-error-ground: #3f1b22;
+    --color-back-accent: #121211;
+    --color-ground: #121211;
+    --color-card: #121211;
+    --color-sidebar: #121211;
+    --color-line: #f2f1ec;
+    --color-edge: #f2f1ec;
+    --color-fill: #f2f1ec;
+    --color-on-fill: #121211;
+    --shadow-strength: 3;
+  }
+
+  /* Soft dark: depth from steps of lightness (ground, canvas, card, fill) instead of outlines, so cards and
+     panels drop their edge and controls keep a quiet line. */
+  :root[data-theme="soft"] {
+    color-scheme: dark;
+    --color-canvas: #222326;
+    --color-ink: #e6e4de;
+    --color-muted: #9c9993;
+    --color-hairline: rgb(230 228 222 / 10%);
+    --color-ink-hover: #44464b;
+    --color-disabled: #35373b;
+    --color-error-text: #f08a8f;
+    --color-success-ground: #25321e;
+    --color-success-mark: #7cc27f;
+    --color-warning-ground: #3a3220;
+    --color-warning-mark: #e0a83e;
+    --color-info-ground: #232d45;
+    --color-info-mark: #8aa9ff;
+    --color-error-ground: #3b2226;
+    --color-back-accent: #f4ff3d;
+    --color-ground: #141517;
+    --color-card: #2a2c2f;
+    --color-sidebar: #1a1b1e;
+    --color-line: #6b6d72;
+    --color-edge: transparent;
+    --color-fill: #393b3f;
+    --color-on-fill: #f0eee9;
+    --shadow-strength: 3;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0s !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
