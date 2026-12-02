@@ -134,6 +134,7 @@ html:root [data-slot="sidebar"] [data-slot="input"] {{ font-family: inherit !imp
 {L} [data-composer-command-drawer] [data-slot="command-group-label"] {{ color: #666666 !important; }}
 [data-thread-details-card] {{ border-radius: 10px !important; }}
 {L} [data-thread-details-card] {{ border: 2px solid {INK} !important; box-shadow: none !important; }}
+.dark [data-thread-details-card] {{ border: 0 !important; }}
 [data-user-message-bubble] {{ border-radius: 10px !important; }}
 [data-user-message-bubble] {{ background: #f4ff3d !important; color: {INK} !important; }}
 [data-user-message-bubble], [data-user-message-bubble] :not(svg, svg *) {{ font-family: {MONO} !important; }}
