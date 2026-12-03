@@ -11,6 +11,7 @@ DISP='"Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif'
 INK='#0a0a0a'
 L=':root:not(.dark)'
 ACTIVE='[data-sidebar-row][aria-current]:not([aria-current="false"])'
+AM='.chat-markdown:not(.user-message-markdown, [data-user-message-bubble] *)'
 ONINK='''--background: #0a0a0a; --sidebar: #0a0a0a; --card: #0a0a0a; --popover: #0a0a0a; --muted: #333333; --foreground: #ffffff; --contrast-foreground: #ffffff; --card-foreground: #ffffff; --popover-foreground: #ffffff; --sidebar-foreground: #ffffff; --contrast-sidebar-foreground: #ffffff; --muted-foreground: rgb(255 255 255 / 72%); --contrast-muted-foreground: rgb(255 255 255 / 72%); --sidebar-muted-foreground: rgb(255 255 255 / 72%); --contrast-sidebar-muted-foreground: rgb(255 255 255 / 72%); --secondary-label: rgb(255 255 255 / 72%); --contrast-secondary-label: rgb(255 255 255 / 72%); --icon-muted: rgb(255 255 255 / 72%); --border: rgb(255 255 255 / 30%); --contrast-border: rgb(255 255 255 / 30%); --info: #86a7ff; --info-foreground: #86a7ff; --update-foreground: #86a7ff; --warning-foreground: #e3a83c; --error-foreground: #ff8088;'''
 css=f'''@font-face {{ font-family: "Space Grotesk"; src: url(data:font/woff2;base64,{b64("fonts-sub2/space-grotesk-v22-latin-wght.woff2")}) format("woff2"); font-weight: 300 700; font-style: normal; }}
 @font-face {{ font-family: "JetBrains Mono"; src: url(data:font/woff2;base64,{b64("fonts-sub2/jetbrains-mono-v24-latin-wght.woff2")}) format("woff2"); font-weight: 100 800; font-style: normal; }}
@@ -21,6 +22,15 @@ body, [data-slot="sidebar"], .chat-markdown, .composer-tiptap {{ font-family: In
 code, pre, .chat-markdown-codeblock {{ font-family: {MONO}; }}
 .chat-markdown a {{ color: #ff4d57 !important; text-decoration: underline; text-underline-offset: 3px; }}
 .chat-markdown a:hover {{ color: #ff737b !important; }}
+/* Assistant reading rhythm: airy prose, crisp code, headings and tables */
+{AM} {{ line-height: 1.8; }}
+{AM} :is(p, ul, ol, blockquote) {{ margin: 0.9rem 0; }}
+{AM} li + li {{ margin-top: 0.45rem; }}
+{AM} li > :is(p, ul, ol) {{ margin: 0.45rem 0; }}
+{AM} > :first-child {{ margin-top: 0; }}
+{AM} > :last-child {{ margin-bottom: 0; }}
+{AM} :is(h1, h2, h3, h4, h5, h6) {{ line-height: 1.3; }}
+{AM} table, {AM} > pre {{ line-height: 1.625; }}
 [data-slot="sidebar"] {{ --primary: #ff4d57; --color-primary: #ff4d57; }}
 .dark [data-slot="sidebar"], .dark [data-slot="sidebar"] [data-sidebar-row] {{ --info: #f4ff3d !important; --info-foreground: #f4ff3d !important; }}
 html:root, html:root.dark {{ --color-violet-300: #ff4d57 !important; --color-violet-400: #ff4d57 !important; --color-violet-500: #ff4d57 !important; --color-violet-600: #ff4d57 !important; --color-violet-700: #ff4d57 !important; --color-purple-300: #ff4d57 !important; --color-purple-400: #ff4d57 !important; --color-purple-500: #ff4d57 !important; --color-purple-600: #ff4d57 !important; --color-purple-700: #ff4d57 !important; --color-indigo-300: #ff4d57 !important; --color-indigo-400: #ff4d57 !important; --color-indigo-500: #ff4d57 !important; --color-indigo-600: #ff4d57 !important; --color-indigo-700: #ff4d57 !important; }}
