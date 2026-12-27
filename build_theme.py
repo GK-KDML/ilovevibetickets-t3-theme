@@ -32,6 +32,8 @@ code, pre, .chat-markdown-codeblock {{ font-family: {MONO}; }}
 {AM} > :last-child {{ margin-bottom: 0; }}
 {AM} :is(h1, h2, h3, h4, h5, h6) {{ line-height: 1.3; }}
 {AM} table, {AM} > pre {{ line-height: 1.625; }}
+/* Dark bold text and headings are pure white so they stand out from the prose */
+.dark {AM} :is(strong, b, h1, h2, h3, h4, h5, h6):not(a *) {{ color: #ffffff; }}
 [data-slot="sidebar"] {{ --primary: #ff4d57; --color-primary: #ff4d57; }}
 .dark [data-slot="sidebar"], .dark [data-slot="sidebar"] [data-sidebar-row] {{ --info: #f4ff3d !important; --info-foreground: #f4ff3d !important; }}
 html:root, html:root.dark {{ --color-violet-300: #ff4d57 !important; --color-violet-400: #ff4d57 !important; --color-violet-500: #ff4d57 !important; --color-violet-600: #ff4d57 !important; --color-violet-700: #ff4d57 !important; --color-purple-300: #ff4d57 !important; --color-purple-400: #ff4d57 !important; --color-purple-500: #ff4d57 !important; --color-purple-600: #ff4d57 !important; --color-purple-700: #ff4d57 !important; --color-indigo-300: #ff4d57 !important; --color-indigo-400: #ff4d57 !important; --color-indigo-500: #ff4d57 !important; --color-indigo-600: #ff4d57 !important; --color-indigo-700: #ff4d57 !important; }}
