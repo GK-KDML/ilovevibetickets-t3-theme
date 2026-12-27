@@ -146,7 +146,7 @@ def build(source):
     slide = lambda n: f'{at(n)}:not({at(f"{n}px")}):not({at(f"{n}.")})'
     assert slide(9) in css
     css = css.replace(slide(9), ", ".join(map(slide, (9, 10, 11, 12, 13, 14))))
-    theme["name"], theme["css"] = "I Love Vibe Tickets Inter", css.rstrip() + THREAD + CARDS + BOLD + PANELS + REPLY + MINE + IMAGES
+    theme["name"], theme["css"] = "I Love Vibe Tickets Design", css.rstrip() + THREAD + CARDS + BOLD + PANELS + REPLY + MINE + IMAGES
     theme["variants"]["dark"]["sidebar"] = PANEL
     darken(theme)
     theme["css"] = soften(theme["css"])
