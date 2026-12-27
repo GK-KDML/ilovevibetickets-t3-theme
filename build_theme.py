@@ -11,6 +11,7 @@ DISP='"Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif'
 INK='#0a0a0a'
 L=':root:not(.dark)'
 ACTIVE='[data-sidebar-row][aria-current]:not([aria-current="false"])'
+SELECTED = '[data-sidebar-row][class~="bg-sidebar-row-selected"]'
 AM='.chat-markdown:not(.user-message-markdown, [data-user-message-bubble] *)'
 ONINK='''--background: #0a0a0a; --sidebar: #0a0a0a; --card: #0a0a0a; --popover: #0a0a0a; --muted: #333333; --foreground: #ffffff; --contrast-foreground: #ffffff; --card-foreground: #ffffff; --popover-foreground: #ffffff; --sidebar-foreground: #ffffff; --contrast-sidebar-foreground: #ffffff; --muted-foreground: rgb(255 255 255 / 72%); --contrast-muted-foreground: rgb(255 255 255 / 72%); --sidebar-muted-foreground: rgb(255 255 255 / 72%); --contrast-sidebar-muted-foreground: rgb(255 255 255 / 72%); --secondary-label: rgb(255 255 255 / 72%); --contrast-secondary-label: rgb(255 255 255 / 72%); --icon-muted: rgb(255 255 255 / 72%); --border: rgb(255 255 255 / 30%); --contrast-border: rgb(255 255 255 / 30%); --info: #86a7ff; --info-foreground: #86a7ff; --update-foreground: #86a7ff; --warning-foreground: #e3a83c; --error-foreground: #ff8088;'''
 css=f'''@font-face {{ font-family: "Space Grotesk"; src: url(data:font/woff2;base64,{b64("fonts-sub2/space-grotesk-v22-latin-wght.woff2")}) format("woff2"); font-weight: 300 700; font-style: normal; }}
@@ -64,6 +65,7 @@ li[data-thread-item]:not([class~="z-20"])[style*="translate3d(0px, -"]:not(:has(
 [data-sidebar-row^="shelf:"] .tabular-nums {{ border: 1.5px solid currentColor; border-radius: 999px; padding: 0 7px; line-height: 16px; }}
 /* Sidebar as an outlined card */
 .dark [data-slot="sidebar-container"] {{ background: #222326 !important; }}
+.dark [data-slot="sidebar-inner"] {{ background-image: none !important; }}
 [data-slot="sidebar-container"] {{ border: 0 !important; padding: 8px 0 8px 8px !important; box-sizing: border-box !important; }}
 [data-slot="sidebar-inner"] {{ box-sizing: border-box; border-radius: 10px !important; overflow: hidden; }}
 {L} [data-slot="sidebar-inner"] {{ border: 2px solid {INK} !important; }}
@@ -209,12 +211,14 @@ html:root [data-slot="input"], html:root [data-slot="textarea"], html:root [data
 [data-provider-detail] [data-slot="settings-group"] {{ margin-inline: 16px !important; border-radius: 10px !important; }}
 [class*="grid-cols-[17rem_minmax(0,1fr)]"]:has(> [data-provider-detail]) {{ grid-template-columns: 15rem minmax(0, 1fr) !important; }}
 [data-settings-page-scroll] h2, [data-settings-page-scroll] h3, [data-slot="dialog-popup"] h2, [data-slot="dialog-popup"] h3 {{ font-family: {DISP}; font-weight: 700; letter-spacing: -0.02em; }}
-{L} {ACTIVE}, {L} #sidebar-thread-search-results [role="option"]:is([aria-selected="true"], [aria-current]:not([aria-current="false"])):not([class~="bg-sidebar-row-hover"]), {L} [data-slot="tooltip-popup"], {L} [data-slot="toggle"][data-pressed], {L} [data-slot="button"][aria-pressed="true"], {L} [data-sidebar="menu-button"][data-active="true"] {{ {ONINK} --contrast-popover-foreground: #ffffff; --contrast-card-foreground: #ffffff; }}
+{L} {ACTIVE}, {L} {SELECTED}, {L} #sidebar-thread-search-results [role="option"]:is([aria-selected="true"], [aria-current]:not([aria-current="false"])):not([class~="bg-sidebar-row-hover"]), {L} [data-slot="tooltip-popup"], {L} [data-slot="toggle"][data-pressed], {L} [data-slot="button"][aria-pressed="true"], {L} [data-sidebar="menu-button"][data-active="true"] {{ {ONINK} --contrast-popover-foreground: #ffffff; --contrast-card-foreground: #ffffff; }}
 [data-user-message-bubble], {L} {ACTIVE} :is([data-slot="preview-card-popup"], [data-slot="popover-popup"], [data-slot="menu-popup"]) {{ --background: #fff; --sidebar: #fff; --card: #fff; --popover: #fff; --muted: #eee; --foreground: {INK}; --contrast-foreground: {INK}; --card-foreground: {INK}; --popover-foreground: {INK}; --contrast-popover-foreground: {INK}; --contrast-card-foreground: {INK}; --sidebar-foreground: {INK}; --contrast-sidebar-foreground: {INK}; --muted-foreground: #666; --contrast-muted-foreground: #666; --sidebar-muted-foreground: #666; --contrast-sidebar-muted-foreground: #666; --secondary-label: #666; --contrast-secondary-label: #666; --icon-muted: #666; --border: rgb(10 10 10 / 20%); --contrast-border: rgb(10 10 10 / 20%); color: {INK}; }}
-[data-testid="sidebar-row-card"] span[dir] {{ font-family: {DISP} !important; font-weight: 700 !important; letter-spacing: -0.01em; font-size: 15px !important; }}
-{L} [data-testid="sidebar-row-card"] span[dir] {{ color: {INK} !important; }}
-.dark [data-testid="sidebar-row-card"] span[dir] {{ color: #e6e4de !important; }}
-{L} {ACTIVE} span[dir] {{ color: #ffffff !important; }}
+[data-testid="sidebar-row-card"] span[dir].text-start {{ font-family: {DISP} !important; font-weight: 700 !important; letter-spacing: -0.01em; font-size: 15px !important; }}
+{L} [data-testid="sidebar-row-card"] span[dir].text-start {{ color: {INK} !important; }}
+.dark [data-testid="sidebar-row-card"] span[dir].text-start {{ color: #e6e4de !important; }}
+.dark {ACTIVE} span[dir].text-start {{ color: #f0eee9 !important; }}
+[data-testid="sidebar-row-card"] span[dir]:not(.text-start) {{ font-size: 12px !important; font-weight: 400 !important; color: var(--muted-foreground) !important; }}
+{L} :is({ACTIVE}, {SELECTED}) span[dir].text-start {{ color: #ffffff !important; }}
 {L} {ACTIVE} :is([data-slot="preview-card-popup"], [data-slot="popover-popup"], [data-slot="menu-popup"]) span[dir] {{ color: {INK} !important; }}
 {L} [data-slot="checkbox"], {L} [data-slot="radio"] {{ border: 2px solid {INK} !important; box-shadow: none !important; }}
 {L} :is([data-slot="popover-popup"], [data-slot="menu-popup"], [data-slot="combobox-popup"], [data-slot="autocomplete-popup"]) [role="radiogroup"] > button[role="radio"][data-checked] {{ background: {INK} !important; color: #ffffff !important; }}
@@ -246,7 +250,7 @@ html:root [data-slot="input"], html:root [data-slot="textarea"], html:root [data
 [data-slot="sidebar"] .gap-1:has(button[aria-label^="New thread"]) button[aria-label^="New thread"]:hover {{ background: #e7f22f !important; }}
 .dark [data-slot="sidebar"] .gap-1:has(button[aria-label^="New thread"]) button {{ color: #e6e4de !important; }}
 .dark [data-slot="sidebar"] .gap-1:has(button[aria-label^="New thread"]) button svg {{ color: #e6e4de !important; }}
-.dark [data-slot="sidebar"] .gap-1:has(button[aria-label^="New thread"]) button:hover {{ background: #2a2c2f !important; }}
+.dark [data-slot="sidebar"] .gap-1:has(button[aria-label^="New thread"]) button:hover {{ background: #323336 !important; }}
 .dark [data-slot="sidebar"] .gap-1:has(button[aria-label^="New thread"]) button[aria-label^="New thread"], .dark [data-slot="sidebar"] .gap-1:has(button[aria-label^="New thread"]) button[aria-label^="New thread"] svg {{ color: #0a0a0a !important; }}
 .dark [data-slot="sidebar"] .gap-1:has(button[aria-label^="New thread"]) button[aria-label^="New thread"] {{ border-color: transparent !important; }}
 [data-slot="sidebar"] .gap-1:has(button[aria-label^="New thread"]) button[aria-label^="New thread"] {{ position: relative !important; }}
@@ -258,7 +262,7 @@ html:root [data-slot="input"], html:root [data-slot="textarea"], html:root [data
 c=d['colors']
 c.update(messageSurface='#f4ff3d', messageForeground=INK, input='#d4d4d4', codeBackground='#ffffff', accentSurface='#eeeeee', accentSurfaceForeground=INK, messageAction='#f4ff3d', messageActionForeground=INK, messageActionHover='#e7f22f', sidebarControlSurface='#ffffff', toolbarControl='#ffffff', toolbarControlForeground=INK, toolbarControlHover='#eeeeee', secondaryLabel='#666666')
 dk=d['variants']['dark']
-dk.update(toolbar='#222326', chrome='#222326', messageSurface='#f4ff3d', messageForeground=INK, messageAction='#f4ff3d', messageActionForeground=INK, messageActionHover='#e7f22f')
+dk.update(toolbar='#222326', chrome='#222326', sidebar='#2a2b2d', sidebarRowHover='#323336', messageSurface='#f4ff3d', messageForeground=INK, messageAction='#f4ff3d', messageActionForeground=INK, messageActionHover='#e7f22f')
 d['css']=css
 assert '\\' not in css
 print('css chars', len(css))
