@@ -55,18 +55,24 @@ MINE = """:root .chat-markdown.user-message-markdown { font-weight: 600; }
 
 # Pictures. In a reply they go wider than the text, up to 1040px, centred on it, and shrink to fit the room there is.
 # Nothing is ever cropped or enlarged. The room leaves space for the details panel while it is open.
+# Pictures the agent opens while working get the same size. Two or more sit side by side.
 # Pictures you send sit above your message, whole, up to the width of the text.
 REPLY_IMG = '.chat-markdown:not(.user-message-markdown) > p > :is(img, span[class~="aspect-video"])'
+VIEW = '[data-timeline-row-kind] [data-image-gallery].flex'
 SENT = '[data-timeline-row-kind] .grid:has(> div > button[class~="cursor-zoom-in"] > img)'
 IMAGES = f"""@property --ilvt-text {{ syntax: "<length>"; inherits: true; initial-value: 0px; }}
 @property --ilvt-room {{ syntax: "<length>"; inherits: true; initial-value: 0px; }}
-.messages-timeline-row-frame:has({REPLY_IMG}) {{ container-type: inline-size; --ilvt-side: 24px; }}
-:root:has([data-thread-details-card]) .messages-timeline-row-frame:has({REPLY_IMG}) {{ --ilvt-side: 245px; }}
-.messages-timeline-row-frame > .chat-content-lane:has({REPLY_IMG}) {{ overflow-x: visible; --ilvt-text: calc(min(100cqw, var(--chat-content-max-width)) - 0.5rem); --ilvt-room: calc(100cqw - 2 * var(--ilvt-side)); }}
-:root[data-chat-width="full"] .messages-timeline-row-frame > .chat-content-lane:has({REPLY_IMG}) {{ --ilvt-text: calc(100cqw - 0.5rem); }}
-{REPLY_IMG} {{ max-width: max(var(--ilvt-text), min(1040px, var(--ilvt-room))) !important; max-height: 80vh; border-radius: 14px; translate: min(0px, calc((var(--ilvt-text) - 100%) / 2)); }}
+.messages-timeline-row-frame:has({REPLY_IMG}, {VIEW}) {{ container-type: inline-size; --ilvt-side: 24px; }}
+:root:has([data-thread-details-card]) .messages-timeline-row-frame:has({REPLY_IMG}, {VIEW}) {{ --ilvt-side: 245px; }}
+.messages-timeline-row-frame > .chat-content-lane:has({REPLY_IMG}, {VIEW}) {{ overflow-x: visible; --ilvt-text: calc(min(100cqw, var(--chat-content-max-width)) - 0.5rem); --ilvt-room: calc(100cqw - 2 * var(--ilvt-side)); }}
+:root[data-chat-width="full"] .messages-timeline-row-frame > .chat-content-lane:has({REPLY_IMG}, {VIEW}) {{ --ilvt-text: calc(100cqw - 0.5rem); }}
+{REPLY_IMG}, {VIEW} > :only-child {{ max-width: max(var(--ilvt-text), min(1040px, var(--ilvt-room))) !important; max-height: 80vh; border-radius: 14px; translate: min(0px, calc((var(--ilvt-text) - 100%) / 2)); }}
 .chat-markdown:not(.user-message-markdown) li > img, .chat-markdown:not(.user-message-markdown) li > p > img {{ max-width: 100% !important; max-height: 80vh; }}
-.chat-markdown:not(.user-message-markdown) :is(p, li) > img[style*="aspect-ratio"] {{ width: auto !important; }}
+{VIEW} {{ padding-inline: 0.25rem; }}
+{VIEW} > * {{ flex: none; max-height: 80vh; border-radius: 14px; }}
+{VIEW}:has(> :nth-child(2)) {{ justify-content: center; width: max(var(--ilvt-text), min(1040px, var(--ilvt-room))); translate: calc((var(--ilvt-text) - 100%) / 2); }}
+{VIEW} > :not(:only-child) {{ max-width: calc(50% - 4px) !important; max-height: 60vh; }}
+{VIEW} > img, .chat-markdown:not(.user-message-markdown) :is(p, li) > img[style*="aspect-ratio"] {{ width: auto !important; }}
 [data-timeline-row-kind] .justify-end:has(> .grid > div > button[class~="cursor-zoom-in"] > img) {{ width: 100%; max-width: 100% !important; margin-bottom: 6px; }}
 [data-user-message-bubble]:has(> div > div > .grid:only-child > div > button[class~="cursor-zoom-in"] > img):not([class~="bg-message"]) {{ max-width: 100%; }}
 {SENT} {{ display: flex !important; flex-wrap: wrap; justify-content: flex-end; align-items: flex-end; gap: 10px !important; width: 100% !important; max-width: 100% !important; overflow: visible !important; background: transparent !important; border-radius: 0 !important; }}
