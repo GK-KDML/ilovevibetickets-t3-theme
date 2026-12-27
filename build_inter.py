@@ -53,6 +53,32 @@ MINE = """:root .chat-markdown.user-message-markdown { font-weight: 600; }
 :root .chat-markdown.user-message-markdown pre { font-weight: 400; }
 """
 
+# Pictures. In a reply they go wider than the text, up to 1040px, centred on it, and shrink to fit the room there is.
+# Nothing is ever cropped or enlarged. The room leaves space for the details panel while it is open.
+# Pictures you send sit above your message, whole, up to the width of the text.
+REPLY_IMG = '.chat-markdown:not(.user-message-markdown) > p > :is(img, span[class~="aspect-video"])'
+SENT = '[data-timeline-row-kind] .grid:has(> div > button[class~="cursor-zoom-in"] > img)'
+IMAGES = f"""@property --ilvt-text {{ syntax: "<length>"; inherits: true; initial-value: 0px; }}
+@property --ilvt-room {{ syntax: "<length>"; inherits: true; initial-value: 0px; }}
+.messages-timeline-row-frame:has({REPLY_IMG}) {{ container-type: inline-size; --ilvt-side: 24px; }}
+:root:has([data-thread-details-card]) .messages-timeline-row-frame:has({REPLY_IMG}) {{ --ilvt-side: 245px; }}
+.messages-timeline-row-frame > .chat-content-lane:has({REPLY_IMG}) {{ overflow-x: visible; --ilvt-text: calc(min(100cqw, var(--chat-content-max-width)) - 0.5rem); --ilvt-room: calc(100cqw - 2 * var(--ilvt-side)); }}
+:root[data-chat-width="full"] .messages-timeline-row-frame > .chat-content-lane:has({REPLY_IMG}) {{ --ilvt-text: calc(100cqw - 0.5rem); }}
+{REPLY_IMG} {{ max-width: max(var(--ilvt-text), min(1040px, var(--ilvt-room))) !important; max-height: 80vh; border-radius: 14px; translate: min(0px, calc((var(--ilvt-text) - 100%) / 2)); }}
+.chat-markdown:not(.user-message-markdown) li > img, .chat-markdown:not(.user-message-markdown) li > p > img {{ max-width: 100% !important; max-height: 80vh; }}
+.chat-markdown:not(.user-message-markdown) :is(p, li) > img[style*="aspect-ratio"] {{ width: auto !important; }}
+[data-timeline-row-kind] .justify-end:has(> .grid > div > button[class~="cursor-zoom-in"] > img) {{ width: 100%; max-width: 100% !important; margin-bottom: 6px; }}
+[data-user-message-bubble]:has(> div > div > .grid:only-child > div > button[class~="cursor-zoom-in"] > img):not([class~="bg-message"]) {{ max-width: 100%; }}
+{SENT} {{ display: flex !important; flex-wrap: wrap; justify-content: flex-end; align-items: flex-end; gap: 10px !important; width: 100% !important; max-width: 100% !important; overflow: visible !important; background: transparent !important; border-radius: 0 !important; }}
+{SENT}::after {{ display: none; }}
+{SENT} > div {{ flex: none; aspect-ratio: auto !important; max-width: 100%; border-radius: 12px !important; overflow: hidden; }}
+{SENT} > div:not(:only-child) {{ max-width: calc(50% - 5px); }}
+{SENT} > div > button {{ width: auto !important; height: auto !important; }}
+{SENT} > div > button > img {{ width: auto !important; height: auto !important; min-width: 0 !important; min-height: 0 !important; max-width: 100% !important; max-height: min(500px, 65vh) !important; aspect-ratio: auto !important; object-fit: contain !important; outline: 1px solid rgb(128 128 128 / 20%); outline-offset: -1px; border-radius: 12px; }}
+{SENT} > div:not(:only-child) > button > img {{ max-height: min(460px, 60vh) !important; }}
+:root:not([data-html-preview-width="wide"], [data-html-preview-width="full"]) {{ --html-preview-max-width: calc(1040px + 0.5rem); }}
+"""
+
 # Dark mode: bold text is semi-bold and pure white. Text on yellow, links and status colours keep their colour.
 BOLD = """:root.dark .chat-markdown :is(strong, b, h1, h2, h3, h4, h5, h6, th) { font-weight: 600; }
 :root.dark .chat-markdown:not(.user-message-markdown, [data-user-message-bubble] *) th { color: #ffffff; }
@@ -78,6 +104,28 @@ def darken(theme):
     theme["variants"]["dark"] = {key: swap(value) for key, value in dark.items()}
     theme["css"] = "\n".join(swap(line) if ".dark" in line and ":not(.dark)" not in line else line for line in theme["css"].split("\n"))
 
+# Light mode: panels and boxes get a thin grey line in place of the thick black one. Filled yellow and coral shapes get no line.
+# Checkboxes, switches and keyboard focus rings stay dark so they are easy to see.
+LINE = "1px solid #e1e1e1"
+FILLED = ("[data-user-message-bubble]", '"bg-primary"', '"bg-destructive"', '"Stop generation"', 'button[type="submit"]')
+
+def soften(css):
+    thick, lines = "border: 2px solid #0a0a0a", []
+    for line in css.split("\n"):
+        if ":not(.dark)" in line and thick in line and '[data-slot="checkbox"]' not in line:
+            line = line.replace(thick, "border: 2px solid transparent" if any(key in line for key in FILLED) else f"border: {LINE}")
+        lines.append(line)
+    css = "\n".join(lines)
+    for old, new in (
+        ("box-shadow: 0 0 0 2px #0a0a0a, 0 12px 32px", "box-shadow: 0 0 0 1px #e1e1e1, 0 12px 32px"),
+        ("border: 2px dashed #0a0a0a;", "border: 1px dashed #b5b5b5;"),
+        ("box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #0a0a0a !important;", "border-radius: 10px; box-shadow: 0 0 0 1px #8a8a8a !important;"),
+        ("background: #f4ff3d !important; border-color: #0a0a0a !important;", "background: #f4ff3d !important; border-color: transparent !important;"),
+    ):
+        assert css.count(old) == 1, old
+        css = css.replace(old, new)
+    return css + ":root:not(.dark) button[data-scroll-to-end] { border-color: transparent !important; }\n"
+
 def build(source):
     theme = json.loads(source)
     css = theme["css"]
@@ -92,9 +140,11 @@ def build(source):
     slide = lambda n: f'{at(n)}:not({at(f"{n}px")}):not({at(f"{n}.")})'
     assert slide(9) in css
     css = css.replace(slide(9), ", ".join(map(slide, (9, 10, 11, 12, 13, 14))))
-    theme["name"], theme["css"] = "I Love Vibe Tickets Inter", css.rstrip() + THREAD + CARDS + BOLD + PANELS + REPLY + MINE
+    theme["name"], theme["css"] = "I Love Vibe Tickets Inter", css.rstrip() + THREAD + CARDS + BOLD + PANELS + REPLY + MINE + IMAGES
     theme["variants"]["dark"]["sidebar"] = PANEL
     darken(theme)
+    theme["css"] = soften(theme["css"])
+    theme["colors"].update(toolbarBorder="#e1e1e1", sidebarBorder="#e1e1e1")
     return json.dumps(theme, indent=2)
 
 if __name__ == "__main__":
