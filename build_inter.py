@@ -43,6 +43,21 @@ PANEL = "#252629"
 PANELS = f""":root.dark [data-thread-details-card] {{ background: {PANEL} !important; }}
 """
 
+# The right panel, where subagent threads and side chats open. Dark mode: it takes the same step above the chat as the sidebar,
+# so it needs no dividing line. Its header shows the sidebar's yellow for work in progress, and its title is as heavy as the
+# chat header's. A side thread's header is the first of two children; a workflow's thread has no header and is left alone.
+SIDE_HEAD = '[data-side-chat-pane][data-testid="side-thread-pane"] > :first-child:not(:only-child)'
+SIDE = f""":root.dark [data-workspace-area="panel"] {{ --background: {PANEL}; background-color: {PANEL} !important; border-color: transparent !important; }}
+:root.dark [data-workspace-area="panel"] [data-chat-composer-main-surface]:focus-within {{ box-shadow: 0 0 0 4px {PANEL}, 0 0 0 6px #f4ff3d !important; }}
+:root.dark {SIDE_HEAD} {{ --info: #f4ff3d !important; --info-foreground: #f4ff3d !important; }}
+{SIDE_HEAD} h2 {{ font-weight: 700 !important; letter-spacing: -0.01em; }}
+:root.dark {SIDE_HEAD} h2 {{ font-weight: 600 !important; color: #ffffff !important; }}
+"""
+
+# Dark mode: scrollbars are faint until you point at them. T3 Code's own are the brightest grey on the screen.
+SCROLL = """:root.dark { --app-scrollbar-thumb: rgb(230 228 222 / 14%) !important; --app-scrollbar-thumb-hover: rgb(230 228 222 / 32%) !important; }
+"""
+
 # Dark mode: reply text looks like the grey project names (#9c9993). It is a little lighter because its letters are thinner.
 REPLY = """:root.dark .chat-markdown:not(.user-message-markdown, [data-user-message-bubble] *) { color: #a8a59f; }
 """
@@ -54,7 +69,8 @@ MINE = """:root .chat-markdown.user-message-markdown { font-weight: 600; }
 """
 
 # Pictures. In a reply they go wider than the text, up to 1040px, centred on it, and shrink to fit the room there is.
-# Nothing is ever cropped or enlarged. The room leaves space for the details panel while it is open.
+# Nothing is ever cropped or enlarged. The room leaves space for the details panel while it is open, except in the right
+# panel, which that panel does not cover. A picture that cannot be shown takes an ordinary tile, not the missing picture's shape.
 # Pictures the agent opens while working get the same size. Two or more sit side by side.
 # Pictures you send sit above your message, whole, up to the width of the text.
 REPLY_IMG = '.chat-markdown:not(.user-message-markdown) > p > :is(img, span[class~="aspect-video"])'
@@ -63,7 +79,7 @@ SENT = '[data-timeline-row-kind] .grid:has(> div > button[class~="cursor-zoom-in
 IMAGES = f"""@property --ilvt-text {{ syntax: "<length>"; inherits: true; initial-value: 0px; }}
 @property --ilvt-room {{ syntax: "<length>"; inherits: true; initial-value: 0px; }}
 .messages-timeline-row-frame:has({REPLY_IMG}, {VIEW}) {{ container-type: inline-size; --ilvt-side: 24px; }}
-:root:has([data-thread-details-card]) .messages-timeline-row-frame:has({REPLY_IMG}, {VIEW}) {{ --ilvt-side: 245px; }}
+:root:has([data-thread-details-card]) .messages-timeline-row-frame:not([data-workspace-area="panel"] *):has({REPLY_IMG}, {VIEW}) {{ --ilvt-side: 245px; }}
 .messages-timeline-row-frame > .chat-content-lane:has({REPLY_IMG}, {VIEW}) {{ overflow-x: visible; --ilvt-text: calc(min(100cqw, var(--chat-content-max-width)) - 0.5rem); --ilvt-room: calc(100cqw - 2 * var(--ilvt-side)); }}
 :root[data-chat-width="full"] .messages-timeline-row-frame > .chat-content-lane:has({REPLY_IMG}, {VIEW}) {{ --ilvt-text: calc(100cqw - 0.5rem); }}
 {REPLY_IMG}, {VIEW} > :only-child {{ max-width: max(var(--ilvt-text), min(1040px, var(--ilvt-room))) !important; max-height: 80vh; border-radius: 14px; translate: min(0px, calc((var(--ilvt-text) - 100%) / 2)); }}
@@ -72,6 +88,7 @@ IMAGES = f"""@property --ilvt-text {{ syntax: "<length>"; inherits: true; initia
 {VIEW} > * {{ flex: none; max-height: 80vh; border-radius: 14px; }}
 {VIEW}:has(> :nth-child(2)) {{ justify-content: center; width: max(var(--ilvt-text), min(1040px, var(--ilvt-room))); translate: calc((var(--ilvt-text) - 100%) / 2); }}
 {VIEW} > :not(:only-child) {{ max-width: calc(50% - 4px) !important; max-height: 60vh; }}
+{VIEW} > span[role="alert"] {{ width: 320px !important; aspect-ratio: 16 / 10 !important; }}
 {VIEW} > img, .chat-markdown:not(.user-message-markdown) :is(p, li) > img[style*="aspect-ratio"] {{ width: auto !important; }}
 [data-timeline-row-kind] .justify-end:has(> .grid > div > button[class~="cursor-zoom-in"] > img) {{ width: 100%; max-width: 100% !important; margin-bottom: 6px; }}
 [data-user-message-bubble]:has(> div > div > .grid:only-child > div > button[class~="cursor-zoom-in"] > img):not([class~="bg-message"]) {{ max-width: 100%; }}
@@ -146,7 +163,7 @@ def build(source):
     slide = lambda n: f'{at(n)}:not({at(f"{n}px")}):not({at(f"{n}.")})'
     assert slide(9) in css
     css = css.replace(slide(9), ", ".join(map(slide, (9, 10, 11, 12, 13, 14))))
-    theme["name"], theme["css"] = "I Love Vibe Tickets Design", css.rstrip() + THREAD + CARDS + BOLD + PANELS + REPLY + MINE + IMAGES
+    theme["name"], theme["css"] = "I Love Vibe Tickets Design", css.rstrip() + THREAD + CARDS + BOLD + PANELS + SIDE + SCROLL + REPLY + MINE + IMAGES
     theme["variants"]["dark"]["sidebar"] = PANEL
     darken(theme)
     theme["css"] = soften(theme["css"])
