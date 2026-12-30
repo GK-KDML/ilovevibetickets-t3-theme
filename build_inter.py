@@ -25,6 +25,19 @@ THREAD = """
 :root.dark .chat-markdown pre { font-weight: 400; letter-spacing: normal; }
 """
 
+# Reply text: more room between blocks. Lines are already loose (1.8, about 25px), so paragraphs, list items and headings
+# need clearly bigger gaps than a line gap to read as separate. A heading sits close to the text it introduces.
+TEXT = ".chat-markdown:not(.user-message-markdown, [data-user-message-bubble] *)"
+HEAD = ":is(h1, h2, h3, h4, h5, h6)"
+BOXES = ":where(.chat-markdown-codeblock, .chat-markdown-table-container)"
+RHYTHM = f"""{TEXT} :is(p, ul, ol, blockquote), {TEXT} {BOXES}, {TEXT} > pre {{ margin: 1.25rem 0; }}
+{TEXT} li + li {{ margin-top: 0.7rem; }}
+{TEXT} li > :is(p, ul, ol), {TEXT} li > {BOXES} {{ margin: 0.6rem 0; }}
+{TEXT} {HEAD} {{ margin: 2rem 0 0.75rem; }}
+{TEXT} {HEAD} + * {{ margin-top: 0.75rem; }}
+{TEXT} hr {{ margin: 2rem 0; }}
+"""
+
 # Sidebar cards: medium titles and roomier, even spacing, measured from the Paper design. Colours stay as they are.
 CARDS = """[data-slot="sidebar"] { --sidebar-row-content-inset: 12px; }
 li[data-thread-item] { padding-block: 2.5px !important; }
@@ -163,7 +176,7 @@ def build(source):
     slide = lambda n: f'{at(n)}:not({at(f"{n}px")}):not({at(f"{n}.")})'
     assert slide(9) in css
     css = css.replace(slide(9), ", ".join(map(slide, (9, 10, 11, 12, 13, 14))))
-    theme["name"], theme["css"] = "I Love Vibe Tickets Design", css.rstrip() + THREAD + CARDS + BOLD + PANELS + SIDE + SCROLL + REPLY + MINE + IMAGES
+    theme["name"], theme["css"] = "I Love Vibe Tickets Design", css.rstrip() + THREAD + RHYTHM + CARDS + BOLD + PANELS + SIDE + SCROLL + REPLY + MINE + IMAGES
     theme["variants"]["dark"]["sidebar"] = PANEL
     darken(theme)
     theme["css"] = soften(theme["css"])
