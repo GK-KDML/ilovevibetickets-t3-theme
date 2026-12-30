@@ -25,12 +25,14 @@ THREAD = """
 :root.dark .chat-markdown pre { font-weight: 400; letter-spacing: normal; }
 """
 
-# Reply text: more room between blocks. Lines are already loose (1.8, about 25px), so paragraphs, list items and headings
-# need clearly bigger gaps than a line gap to read as separate. A heading sits close to the text it introduces.
+# Reply text: more room. Lines in paragraphs and lists are 28px apart (the original has 1.8, about 25px). Headings, tables and
+# code keep their own line spacing. Paragraphs, list items and headings need clearly bigger gaps than a line gap to read as
+# separate. A heading sits close to the text it introduces.
 TEXT = ".chat-markdown:not(.user-message-markdown, [data-user-message-bubble] *)"
 HEAD = ":is(h1, h2, h3, h4, h5, h6)"
 BOXES = ":where(.chat-markdown-codeblock, .chat-markdown-table-container)"
-RHYTHM = f"""{TEXT} :is(p, ul, ol, blockquote), {TEXT} {BOXES}, {TEXT} > pre {{ margin: 1.25rem 0; }}
+RHYTHM = f"""{TEXT} {{ line-height: 2; }}
+{TEXT} :is(p, ul, ol, blockquote), {TEXT} {BOXES}, {TEXT} > pre {{ margin: 1.25rem 0; }}
 {TEXT} li + li {{ margin-top: 0.7rem; }}
 {TEXT} li > :is(p, ul, ol), {TEXT} li > {BOXES} {{ margin: 0.6rem 0; }}
 {TEXT} {HEAD} {{ margin: 2rem 0 0.75rem; }}
